@@ -10,6 +10,9 @@ module.exports = {
     clean: true,
   },
   devtool: "eval-source-map",
+  devServer: {
+    watchFiles: ["./src/template.html"],
+  },
   plugins: [
     new HtmlWebpackPlugin({
       template: "./src/template.html",
@@ -17,11 +20,6 @@ module.exports = {
   ],
   module: {
     rules: [
-      {
-        test: /\.js$/i,
-        exclude: /node_modules/,
-        type: "javascript/auto",
-      },
       {
         test: /\.css$/i,
         use: ["style-loader", "css-loader"],
